@@ -25,10 +25,16 @@ discoverable from inside the editor.
 
 ## Quick start
 
+Paste this into your terminal to download, compile and install Molly:
+
 ```sh
-make              # build
-make install      # install to /usr/local/bin, or ~/.local/bin without sudo
-molly file.c      # open a file
+curl -fsSL https://raw.githubusercontent.com/locodarwin/molly/main/install.sh | sh
+```
+
+Then open a file:
+
+```sh
+molly file.c
 ```
 
 Start typing; every key goes in at the cursor. Save with `Ctrl-S`, search with
@@ -231,7 +237,19 @@ The essentials are below; `F1` inside Molly shows them all, and
 
 Molly runs on Linux. macOS is not supported, and Windows may come later.
 
-`make` builds Molly with any C11 compiler; there is nothing else to install.
+The quick way is the line from the [quick start](#quick-start):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/locodarwin/molly/main/install.sh | sh
+```
+
+It downloads the source, compiles it, installs `molly` to `~/.local/bin` and
+puts that directory on your `PATH` if it isn't there already. All it needs is a
+C compiler and `make`; there is no `sudo`, and if something is missing it tells
+you the command that installs it. Run it again to update. To remove it, delete
+`~/.local/bin/molly`.
+
+From a copy of the source, `make` builds Molly with any C11 compiler and
 `make install` copies it to `/usr/local/bin`, or to `~/.local/bin` when that
 isn't writable, so no `sudo` is needed.
 
